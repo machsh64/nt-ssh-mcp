@@ -1,0 +1,31 @@
+# 依赖
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# 构建与日志
+*.log
+build.log
+smoke.log
+compose-build.log
+
+# 本地配置与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 备份
+*.bak
+*.bak-*
+src.bak-*/
+docker-compose.yml.bak-*
+
+# 系统杂物
+.DS_Store
+Thumbs.db
+
+# 运行期数据
+workspace/
+data/

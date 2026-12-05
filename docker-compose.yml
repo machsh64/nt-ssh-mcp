@@ -1,0 +1,30 @@
+services:
+  nt-mcp-gateway:
+    build: .
+    image: nt-mcp-gateway:local
+    container_name: nt-mcp-gateway
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    ports:
+      - "32604:32604"
+    environment:
+      PORT: "32604"
+      HOST: "0.0.0.0"
+      NT_BASE_URL: "http://host.docker.internal:8088"
+      MCP_TRANSPORT: "http"
+      LOG_LEVEL: "info"
+      # Per-request headers (win over env):
+      #   X-NT-Base-Url, X-NT-Api-Key, X-NT-Groups, X-NT-Assets, X-NT-Mode
+      # Optional: static defaults used when the MCP client sends no headers.
+      # NT_API_KEY: ""
+      # NT_GROUPS: ""
+      # NT_MODE: "ro"
+      # Optional: require "Authorization: Bearer <token>" on /mcp
+      # MCP_TOKEN: ""
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:32604/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
